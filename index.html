@@ -167,6 +167,7 @@ textarea { min-height: 96px; resize: vertical; }
 .modal-card { position: relative; width: 100%; max-width: 440px; max-height: 100%; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent-fill); border-radius: 4px; padding: 32px 28px 26px; box-shadow: 0 20px 50px rgba(20, 38, 58, .25); }
 .modal-card h3 { font-size: 26px; font-weight: 720; margin: 8px 0 8px; }
 .modal-card .sub { color: var(--muted); font-size: 15px; margin-bottom: 22px; }
+.modal-card.wide { max-width: 760px; }
 .modal-x { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border: 0; background: transparent; color: var(--muted); font-size: 26px; line-height: 1; cursor: pointer; border-radius: 3px; }
 .modal-x:hover { color: var(--fg); background: var(--surface-2); }
 .portal-msg { margin: 0 0 16px; padding: 12px 14px; font-size: 14.5px; background: var(--surface-2); border-left: 3px solid var(--accent-fill); color: var(--fg); }
@@ -529,7 +530,9 @@ footer p { max-width: 70ch; }
   var PORTAL_ENDPOINT = "";
   var ACCOUNTS = [
     { h: "ec2e90b7a3b22ef7e181a79ee2a1d3c33f7004a0840254184c6aa37cedc25426", name: "Kyeremeh Kingsley",
-      holdings: [ { item: "Gold bars", qty: "45 kg", purity: "99.9%", vault: "V-0417", since: "6 December 2019" } ] }
+      holdings: [ { item: "Gold bars", qty: "45 kg", purity: "99.9%", vault: "V-0417", since: "6 December 2019" } ] },
+    { h: "9ea90aec9af9caf08aa9383c4c08ea3f936679eb8865bd43fe735ef5d73dc73e", name: "Apraku Ernest",
+      holdings: [ { item: "Gold Bars", qty: "20 Kilograms", purity: "99.9 purity", vault: "V-2531", since: "6th December 2012" } ] }
   ];
   function sha256(str) {
     var bytes = unescape(encodeURIComponent(str)), K = [], H0 = [], i, j, c;
@@ -567,6 +570,7 @@ footer p { max-width: 70ch; }
   function norm(n) { return n.trim().replace(/\s+/g, " ").toLowerCase(); }
   var fails = 0, lockedUntil = 0;
   function showView(acct) {
+    document.querySelector("#portal .modal-card").classList.add("wide");
     $("portal-form").hidden = true;
     $("portal-title").textContent = "Your storage";
     document.querySelector("#portal .sub").hidden = true;
@@ -584,6 +588,7 @@ footer p { max-width: 70ch; }
     $("pv-out").focus();
   }
   function resetPortal() {
+    document.querySelector("#portal .modal-card").classList.remove("wide");
     $("portal-view").hidden = true; $("portal-form").hidden = false;
     $("portal-title").textContent = "See your storage";
     document.querySelector("#portal .sub").hidden = false;
